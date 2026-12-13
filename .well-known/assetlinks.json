@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.galacticomnivore.pathosformeln",
+    "sha256_cert_fingerprints": ["0F:49:28:0D:F5:E5:D0:21:B4:77:C4:C9:0E:FE:50:BD:A6:D4:93:E4:33:C6:B1:66:D2:FA:2A:EE:64:55:C4:4F"]
+  }
+}]

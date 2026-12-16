@@ -5,7 +5,7 @@ window.CONTEXT_OPTIONS = {
     'antialias': true,
     'alpha': false,
     'preserveDrawingBuffer': false,
-    'deviceTypes': [`webgl2`, `webgl1`],
+    'deviceTypes': [],
     'powerPreference': "high-performance"
 };
 window.SCRIPTS = [ 314255038, 314255039, 314378696, 314379876, 314379943, 315244316, 315381362, 315391131, 315978182, 316726044, 320817943, 320821195, 321271930, 321447615 ];
@@ -18,5 +18,5 @@ window.INPUT_SETTINGS = {
 };
 pc.script.legacy = false;
 window.PRELOAD_MODULES = [
-    {'moduleName' : 'Ammo', 'glueUrl' : 'files/assets/314257834/1/ammo.wasm.js', 'wasmUrl' : 'files/assets/314257835/1/ammo.wasm.wasm', 'fallbackUrl' : 'files/assets/314257833/1/ammo.js', 'preload' : true},
+    {"moduleName":"Ammo","glueUrl":"files/assets/314257834/1/ammo.wasm.js","wasmUrl":"files/assets/314257835/1/ammo.wasm.wasm","fallbackUrl":"files/assets/314257833/1/ammo.js","preload":true},
 ];

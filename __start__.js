@@ -139,46 +139,22 @@
     function createGraphicsDevice(callback) {
         var deviceOptions = window.CONTEXT_OPTIONS ? window.CONTEXT_OPTIONS : {};
 
-        if (typeof window.Promise === 'function') {
-            var LEGACY_WEBGL = 'webgl';
-            var deviceTypes = [...deviceOptions.deviceTypes, LEGACY_WEBGL];
+        var gpuLibPath = window.ASSET_PREFIX ? (window.ASSET_PREFIX.replace(/\/$/g, '') + '/') : '';
 
-            var gpuLibPath = window.ASSET_PREFIX ? (window.ASSET_PREFIX.replace(/\/$/g, '') + '/') : '';
+        var gfxOptions = {
+            deviceTypes: deviceOptions.deviceTypes,
+            powerPreference: deviceOptions.powerPreference,
+            antialias: deviceOptions.antialias !== false,
+            alpha: deviceOptions.alpha === true,
+            preserveDrawingBuffer: !!deviceOptions.preserveDrawingBuffer
+        };
 
-            // new graphics device creation function with promises
-            var gfxOptions = {
-                deviceTypes: deviceTypes,
-                powerPreference: deviceOptions.powerPreference,
-                antialias: deviceOptions.antialias !== false,
-                alpha: deviceOptions.alpha === true,
-                preserveDrawingBuffer: !!deviceOptions.preserveDrawingBuffer
-            };
-        
-            pc.createGraphicsDevice(canvas, gfxOptions).then((device) => {
-                callback(device);
-            }).catch((e) => {
-                console.error('Device creation error:', e);
-                callback(null);
-            })
-        } else {
-            var igl1 = deviceOptions.deviceTypes.indexOf('webgl1');
-            var igl2 = deviceOptions.deviceTypes.indexOf('webgl2');
-            
-            // old webgl graphics device creation
-            var options = {
-                powerPreference: deviceOptions.powerPreference,
-                antialias: deviceOptions.antialias !== false,
-                alpha: deviceOptions.transparentCanvas !== false,
-                preserveDrawingBuffer: !!deviceOptions.preserveDrawingBuffer,
-                preferWebGl2: igl2 > igl1
-            };
-
-            if (pc.platform.browser && !!navigator.xr) {
-                options.xrCompatible = true;
-            }
-
-            callback(new pc.WebglGraphicsDevice(canvas, options));
-        }
+        pc.createGraphicsDevice(canvas, gfxOptions).then((device) => {
+            callback(device);
+        }).catch((e) => {
+            console.error('Device creation error:', e);
+            callback(null);
+        })
     }
 
     function initApp(device) {
@@ -196,8 +172,7 @@
                 pc.RenderComponentSystem,
                 pc.CameraComponentSystem,
                 pc.LightComponentSystem,
-                pc.script.legacy ? pc.ScriptLegacyComponentSystem : pc.ScriptComponentSystem,
-                pc.AudioSourceComponentSystem,
+                pc.ScriptComponentSystem,
                 pc.SoundComponentSystem,
                 pc.AudioListenerComponentSystem,
                 pc.ParticleSystemComponentSystem,
